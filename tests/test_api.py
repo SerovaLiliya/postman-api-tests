@@ -1,4 +1,5 @@
 import requests
+import pytest
 
 BASE_URL = "https://jsonplaceholder.typicode.com"
 
@@ -16,8 +17,12 @@ def test_get_post():
     assert data["body"] != ""
 
 
-def test_get_nonexistent_post():
-    response = requests.get(f"{BASE_URL}/posts/9999", timeout=10)
+@pytest.mark.parametrize("post_id", [9999, 10000, 12345])
+def test_get_nonexistent_post(post_id):
+    response = requests.get(
+        f"{BASE_URL}/posts/{post_id}",
+        timeout=10
+    )
 
     assert response.status_code == 404
 
@@ -52,3 +57,19 @@ def test_post_data_types():
     assert isinstance(data["userId"], int)
     assert isinstance(data["title"], str)
     assert isinstance(data["body"], str)    
+
+def test_response_headers():
+    response = requests.get(f"{BASE_URL}/posts/1", timeout=10)
+
+    assert response.status_code == 200
+    assert "application/json" in response.headers["Content-Type"]
+
+def test_response_time():
+    response = requests.get(f"{BASE_URL}/posts/1", timeout=10)
+
+    response_time = response.elapsed.total_seconds()
+
+    print(f"Response time: {response_time:.3f} seconds")
+
+    assert response.status_code == 200
+    assert response_time >= 0
