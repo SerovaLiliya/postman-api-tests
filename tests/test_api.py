@@ -73,3 +73,14 @@ def test_response_time():
 
     assert response.status_code == 200
     assert response_time >= 0
+
+def test_get_post_with_invalid_id():
+    response = requests.get(f"{BASE_URL}/posts/abc", timeout=10)
+
+    assert response.status_code == 404
+
+def test_nonexistent_post_has_empty_response():
+    response = requests.get(f"{BASE_URL}/posts/9999", timeout=10)
+
+    assert response.status_code == 404
+    assert response.json() == {}
