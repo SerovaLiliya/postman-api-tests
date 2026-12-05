@@ -124,3 +124,21 @@ def test_update_post():
     assert data["title"] == payload["title"]
     assert data["body"] == payload["body"]
     assert data["userId"] == payload["userId"]
+
+def test_patch_post():
+    payload = {
+        "title": "Patched API test"
+    }
+
+    response = requests.patch(
+        f"{BASE_URL}/posts/1",
+        json=payload,
+        timeout=10
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["title"] == payload["title"]
+    assert data["id"] == 1
