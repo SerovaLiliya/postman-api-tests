@@ -93,3 +93,11 @@ def test_connection_error_handling(monkeypatch):
 
     with pytest.raises(requests.exceptions.ConnectionError):
         requests.get(f"{BASE_URL}/posts/1", timeout=10)
+
+def test_post_fields_are_not_blank():
+    response = requests.get(f"{BASE_URL}/posts/1", timeout=10)
+
+    data = response.json()
+
+    assert data["title"].strip() != ""
+    assert data["body"].strip() != ""
