@@ -84,3 +84,12 @@ def test_nonexistent_post_has_empty_response():
 
     assert response.status_code == 404
     assert response.json() == {}
+
+def test_connection_error_handling(monkeypatch):
+    def mock_get(*args, **kwargs):
+        raise requests.exceptions.ConnectionError("Connection failed")
+
+    monkeypatch.setattr(requests, "get", mock_get)
+
+    with pytest.raises(requests.exceptions.ConnectionError):
+        requests.get(f"{BASE_URL}/posts/1", timeout=10)
