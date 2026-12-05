@@ -142,3 +142,12 @@ def test_patch_post():
 
     assert data["title"] == payload["title"]
     assert data["id"] == 1
+
+def test_delete_post():
+    response = requests.delete(
+        f"{BASE_URL}/posts/1",
+        timeout=10
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {}
